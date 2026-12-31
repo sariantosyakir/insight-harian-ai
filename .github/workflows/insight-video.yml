@@ -28,6 +28,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
+      - name: Render video pilot dan uji Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python scripts/render_video.py
+
+      - name: Simpan video pilot
+        uses: actions/upload-artifact@v4
+        with:
+          name: insight-harian-video-pilot
+          path: output/insight-harian-pipeline-test.mp4
+
       - name: Check pipeline files
         run: |
           echo "Insight Harian video pipeline aktif"
